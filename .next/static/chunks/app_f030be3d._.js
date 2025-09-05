@@ -181,7 +181,7 @@ function HomePage() {
                         fill: true,
                         className: "object-cover -z-10",
                         alt: "Hero background",
-                        src: "/image54.jpg",
+                        src: "/bg-image.jpg",
                         priority: true
                     }, void 0, false, {
                         fileName: "[project]/app/page.tsx",

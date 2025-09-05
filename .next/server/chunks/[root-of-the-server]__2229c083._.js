@@ -207,7 +207,7 @@ async function dbConnect() {
         cached.promise = __TURBOPACK__imported__module__$5b$externals$5d2f$mongoose__$5b$external$5d$__$28$mongoose$2c$__cjs$29$__["default"].connect(MONGODB_URI).then((mongoose)=>mongoose);
     }
     cached.conn = await cached.promise;
-    console.log("✅ Connected to DB:", __TURBOPACK__imported__module__$5b$externals$5d2f$mongoose__$5b$external$5d$__$28$mongoose$2c$__cjs$29$__["default"].connection.name);
+    console.log(" Connected to DB:", __TURBOPACK__imported__module__$5b$externals$5d2f$mongoose__$5b$external$5d$__$28$mongoose$2c$__cjs$29$__["default"].connection.name);
     return cached.conn;
 }
 }),
@@ -252,16 +252,13 @@ async function POST(req) {
             });
         }
         const hashedPassword = await __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$bcryptjs$2f$index$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["default"].hash(password, 10);
-        // Generate token
         const token = __TURBOPACK__imported__module__$5b$externals$5d2f$crypto__$5b$external$5d$__$28$crypto$2c$__cjs$29$__["default"].randomBytes(32).toString("hex");
-        // Create new user with token
         const user = await __TURBOPACK__imported__module__$5b$project$5d2f$models$2f$User$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["default"].create({
             name,
             email,
             password: hashedPassword,
             verificationToken: token
         });
-        // Send verification email
         const transporter = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$nodemailer$2f$lib$2f$nodemailer$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["default"].createTransport({
             service: "Gmail",
             auth: {
@@ -271,7 +268,7 @@ async function POST(req) {
         });
         const verifyUrl = `${("TURBOPACK compile-time value", "http://localhost:3000")}/api/verify-email?token=${token}`;
         await transporter.sendMail({
-            from: `"Career App" <${process.env.EMAIL_USER}>`,
+            from: `"sarvia(2)" <${process.env.EMAIL_USER}>`,
             to: email,
             subject: "Verify your email",
             html: `<p>Hello ${name},</p>

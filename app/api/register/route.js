@@ -22,10 +22,8 @@ export async function POST(req) {
 
     const hashedPassword = await bcrypt.hash(password, 10);
 
-    // Generate token
     const token = crypto.randomBytes(32).toString("hex");
 
-    // Create new user with token
     const user = await User.create({
       name,
       email,
@@ -33,9 +31,8 @@ export async function POST(req) {
       verificationToken: token,
     });
 
-    // Send verification email
     const transporter = nodemailer.createTransport({
-      service: "Gmail", // or use SMTP settings
+      service: "Gmail", 
       auth: {
         user: process.env.EMAIL_USER,
         pass: process.env.EMAIL_PASS,
@@ -45,7 +42,7 @@ export async function POST(req) {
     const verifyUrl = `${process.env.NEXT_PUBLIC_APP_URL}/api/verify-email?token=${token}`;
 
     await transporter.sendMail({
-      from: `"Career App" <${process.env.EMAIL_USER}>`,
+      from: `"sarvia(2)" <${process.env.EMAIL_USER}>`,
       to: email,
       subject: "Verify your email",
       html: `<p>Hello ${name},</p>
